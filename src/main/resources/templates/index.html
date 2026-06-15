@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Timetable Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #333; text-align: center; }
+        .row { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; display: flex; gap: 10px; }
+        input { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; flex: 1; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        .add-btn { background: #2196F3; margin: 10px 0; display: block; }
+        .gen-btn { width: 100%; margin-top: 20px; padding: 15px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Smart Timetable Generator</h1>
+    <form action="/generate" method="post">
+        <div id="subjects">
+            <div class="row">
+                <input type="text" name="subjectNames" placeholder="Subject e.g. Maths" required/>
+                <input type="text" name="teacherNames" placeholder="Teacher e.g. Dr. Kumar" required/>
+                <input type="number" name="hours" placeholder="Hours" min="1" max="6" required/>
+            </div>
+            <div class="row">
+                <input type="text" name="subjectNames" placeholder="Subject e.g. Physics"/>
+                <input type="text" name="teacherNames" placeholder="Teacher e.g. Dr. Priya"/>
+                <input type="number" name="hours" placeholder="Hours" min="1" max="6"/>
+            </div>
+        </div>
+        <button type="button" class="add-btn" onclick="addRow()">+ Add Subject</button>
+        <button type="submit" class="gen-btn">Generate Timetable</button>
+    </form>
+    <script>
+        function addRow() {
+            var d = document.createElement('div');
+            d.className = 'row';
+            d.innerHTML = '<input type="text" name="subjectNames" placeholder="Subject"/><input type="text" name="teacherNames" placeholder="Teacher"/><input type="number" name="hours" placeholder="Hours" min="1" max="6"/>';
+            document.getElementById('subjects').appendChild(d);
+        }
+    </script>
+</body>
+</html>
